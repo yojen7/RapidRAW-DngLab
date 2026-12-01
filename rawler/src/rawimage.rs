@@ -246,6 +246,9 @@ pub struct RawImage {
   /// DNG DefaultUserCrop: top, left, bottom and right, relative to the
   /// default crop (`crop_area`, or the active area without one), 0 to 1
   pub default_user_crop: Option<[Rational; 4]>,
+  /// Full recommended image area when crop_area selects an in-camera aspect crop.
+  /// Editors can retain this area and apply crop_area non-destructively.
+  pub default_crop_area: Option<Rect>,
 
   /// Areas of the sensor that is masked to prevent it from receiving light. Used to calculate
   /// black levels and noise.
@@ -443,6 +446,7 @@ impl RawImage {
       photometric,
       active_area,
       crop_area,
+      default_crop_area: None,
       blackareas,
       orientation: None,
       camera_profiles: CameraProfile::from_catalog(&cam.color_matrix, &cam.reduction_matrix).into_iter().collect(),
@@ -535,6 +539,7 @@ impl RawImage {
       photometric,
       active_area,
       crop_area,
+      default_crop_area: None,
       blackareas,
       orientation: None,
       camera_profiles: CameraProfile::from_catalog(&cam.color_matrix, &cam.reduction_matrix).into_iter().collect(),
